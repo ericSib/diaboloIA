@@ -101,6 +101,40 @@ npx shadcn-ui@latest add button
 - Ajoutez de nouveaux endpoints dans `backend/app/api/v1/endpoints/`
 - Séparez la logique métier dans `backend/app/services/`
 
+### Réduire la consommation de tokens IA avec RTK (optionnel)
+
+[RTK](https://github.com/rtk-ai/rtk) (« Rust Token Killer ») est un outil CLI open source (licence Apache 2.0) qui compresse la sortie des commandes shell avant qu'elle n'atteigne le contexte d'un assistant IA (Claude Code, Cursor, etc.), réduisant la consommation de tokens de 60 à 90 %. Il s'installe sur le poste de développement local où vous exécutez l'assistant IA — pas sur les environnements CI ou serveur.
+
+**Installation** (au choix) :
+
+```bash
+# Homebrew (macOS/Linux)
+brew install rtk
+
+# Script d'installation (macOS/Linux)
+curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
+
+# Depuis les sources avec Cargo (Rust requis)
+cargo install --git https://github.com/rtk-ai/rtk
+```
+
+Des binaires précompilés sont aussi disponibles sur la [page des releases](https://github.com/rtk-ai/rtk/releases).
+
+**Vérification :**
+
+```bash
+rtk --version   # ex. : rtk 0.28.2
+rtk gain        # affiche les statistiques d'économie de tokens
+```
+
+**Activation du hook pour Claude Code :**
+
+```bash
+rtk init -g     # installe le hook d'auto-réécriture (Claude Code / Copilot par défaut)
+```
+
+Redémarrez ensuite l'assistant IA pour que le hook prenne effet. Pour désinstaller : `rtk init -g --uninstall`, puis `cargo uninstall rtk` (ou `brew uninstall rtk`).
+
 ## Prochaines Étapes
 
 1. **Configuration de la base de données Supabase**
